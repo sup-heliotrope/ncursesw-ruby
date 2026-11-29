@@ -377,34 +377,10 @@ init_functions_0(void)
     NCFUNC(wgetnstr, 3);
 }
 
-static VALUE get_stdscr(VALUE dummy)
-{
-    VALUE rb_stdscr = rb_iv_get(mNcurses, "@stdscr");
-    if (rb_stdscr == Qnil) {
-        rb_stdscr = wrap_window(stdscr);
-        rb_iv_set(mNcurses, "@stdscr", rb_stdscr);
-    }
-    return rb_stdscr;
-}
-static VALUE get_curscr(VALUE dummy)
-{
-    VALUE rb_curscr = rb_iv_get(mNcurses, "@curscr");
-    if (rb_curscr == Qnil) {
-        rb_curscr = wrap_window(curscr);
-        rb_iv_set(mNcurses, "@curscr", rb_curscr);
-    }
-    return rb_curscr;
-}
+static VALUE get_stdscr(VALUE dummy) {return wrap_window(stdscr);}
+static VALUE get_curscr(VALUE dummy) {return wrap_window(curscr);}
 #ifdef HAVE_NEWSCR
-static VALUE get_newscr(VALUE dummy)
-{
-    VALUE rb_newscr = rb_iv_get(mNcurses, "@newscr");
-    if (rb_newscr == Qnil) {
-        rb_newscr = wrap_window(newscr);
-        rb_iv_set(mNcurses, "@newscr", rb_newscr);
-    }
-    return rb_newscr;
-}
+static VALUE get_newscr(VALUE dummy) {return wrap_window(newscr);}
 #endif
 static VALUE get_LINES(VALUE dummy)   {return INT2NUM(LINES);}
 static VALUE get_COLS(VALUE dummy)    {return INT2NUM(COLS);}
@@ -440,10 +416,6 @@ static
 void
 init_globals_2(void)
 {
-    rb_iv_set(mNcurses, "@stdscr", Qnil);
-    rb_iv_set(mNcurses, "@curscr", Qnil);
-    rb_iv_set(mNcurses, "@newscr", Qnil);
-
     rb_define_module_function(mNcurses, "stdscr",
                               (&get_stdscr), 0);
     rb_define_module_function(mNcurses, "curscr",
