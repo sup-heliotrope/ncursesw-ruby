@@ -231,7 +231,7 @@ VALUE   wrap_window(WINDOW* window)
     if (window == 0) return Qnil;
     {
         VALUE windows_hash   = rb_iv_get(mNcurses, "@windows_hash");
-        VALUE window_adress  = INT2NUM((long)(window));
+        VALUE window_adress  = RBNCURS_PTR_KEY(window);
         VALUE rb_window      = rb_hash_aref(windows_hash, window_adress);
         if (rb_window == Qnil) {
             rb_window = TypedData_Wrap_Struct(cWINDOW, &window_rbtype, window);
@@ -256,7 +256,7 @@ WINDOW* get_window(VALUE rb_window)
 static VALUE rbncurs_delwin(VALUE dummy, VALUE arg1) {
     VALUE windows_hash   = rb_iv_get(mNcurses, "@windows_hash");
     WINDOW* window       = get_window(arg1);
-    VALUE window_adress  = INT2NUM((long)(window));
+    VALUE window_adress  = RBNCURS_PTR_KEY(window);
     rb_funcall(windows_hash, rb_intern("delete"), 1, window_adress);
     rb_iv_set(arg1, "@destroyed", Qtrue);
     return INT2NUM(delwin(window));
@@ -270,7 +270,7 @@ static VALUE   wrap_screen(SCREEN* screen)
     if (screen == 0) return Qnil;
     {
         VALUE screens_hash   = rb_iv_get(mNcurses, "@screens_hash");
-        VALUE screen_adress  = INT2NUM((long)(screen));
+        VALUE screen_adress  = RBNCURS_PTR_KEY(screen);
         VALUE rb_screen      = rb_hash_aref(screens_hash, screen_adress);
         if (rb_screen == Qnil) {
             rb_screen = TypedData_Wrap_Struct(cSCREEN, &screen_rbtype, screen);
@@ -295,7 +295,7 @@ static SCREEN* get_screen(VALUE rb_screen)
 static VALUE rbncurs_delscreen(VALUE dummy, VALUE arg1) {
     VALUE screens_hash   = rb_iv_get(mNcurses, "@screens_hash");
     SCREEN* screen       = get_screen(arg1);
-    VALUE screen_adress  = INT2NUM((long)(screen));
+    VALUE screen_adress  = RBNCURS_PTR_KEY(screen);
     rb_funcall(screens_hash, rb_intern("delete"), 1, screen_adress);
     rb_iv_set(arg1, "@destroyed", Qtrue);
     delscreen(screen);

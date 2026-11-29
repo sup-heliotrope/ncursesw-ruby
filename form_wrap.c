@@ -228,7 +228,7 @@ void init_form_opts_constants() {
 /*     if (page == 0) return Qnil; */
 /*     { */
 /*         VALUE pages_hash    = rb_iv_get(mForm, "@pages_hash"); */
-/*         VALUE page_adress  = INT2NUM((long)(page)); */
+/*         VALUE page_adress  = RBNCURS_PTR_KEY(page); */
 /*         VALUE rb_page      = rb_hash_aref(pages_hash, page_adress); */
 /*         if (rb_page == Qnil) { */
 /*             rb_page = Data_Wrap_Struct(cPAGE, 0, 0, page); */
@@ -261,7 +261,7 @@ static VALUE wrap_field(FIELD* field)
   if (field == 0) return Qnil;
   {
 	 VALUE fields_hash    = rb_iv_get(mForm, "@fields_hash");
-	 VALUE field_adress  = INT2NUM((long)(field));
+	 VALUE field_adress  = RBNCURS_PTR_KEY(field);
 	 VALUE rb_field      = rb_hash_aref(fields_hash, field_adress);
 	 if (rb_field == Qnil) {
 		rb_field = TypedData_Wrap_Struct(cFIELD, &field_rbtype, field);
@@ -294,7 +294,7 @@ static VALUE wrap_fieldtype(FIELDTYPE* fieldtype)
   if (fieldtype == NULL) return Qnil;
   {
 	 VALUE fieldtypes_hash    = rb_iv_get(mForm, "@fieldtypes_hash");
-	 VALUE fieldtype_adress  = INT2NUM((long)(fieldtype));
+	 VALUE fieldtype_adress  = RBNCURS_PTR_KEY(fieldtype);
 	 VALUE rb_fieldtype      = rb_hash_aref(fieldtypes_hash, fieldtype_adress);
 	 if (rb_fieldtype == Qnil) {
 		rb_fieldtype = TypedData_Wrap_Struct(cFIELDTYPE, &fieldtype_rbtype, fieldtype);
@@ -327,7 +327,7 @@ static VALUE wrap_form(FORM* form)
   if (form == 0) return Qnil;
   {
 	 VALUE forms_hash    = rb_iv_get(mForm, "@forms_hash");
-	 VALUE form_adress  = INT2NUM((long)(form));
+	 VALUE form_adress  = RBNCURS_PTR_KEY(form);
 	 VALUE rb_form      = rb_hash_aref(forms_hash, form_adress);
 	 if (rb_form == Qnil) {
 		rb_form = TypedData_Wrap_Struct(cFORM, &form_rbtype, form);
@@ -380,7 +380,7 @@ static VALUE get_proc_hash(int hook) {
 static VALUE get_proc(void* owner, int hook) {
   if (owner == 0) return Qnil;
   {
-	 VALUE owner_adress  = INT2NUM((long)(owner));
+	 VALUE owner_adress  = RBNCURS_PTR_KEY(owner);
 	 VALUE proc_hash     = get_proc_hash(hook);
 	 VALUE proc          = rb_hash_aref(proc_hash, owner_adress);
 	 return proc;
@@ -394,7 +394,7 @@ static void reg_proc(void* owner, int hook, VALUE proc) {
   if (owner == NULL) return;
   {
 	 VALUE proc_hash = get_proc_hash(hook);
-	 VALUE owner_address  = INT2NUM((long)(owner));
+	 VALUE owner_address  = RBNCURS_PTR_KEY(owner);
 	 if (proc == Qnil)	{
 		rb_hash_delete(proc_hash, owner_address);
 	 }
@@ -423,7 +423,7 @@ static VALUE rbncurs_m_new_form(VALUE dummy, VALUE rb_field_array)
 static VALUE rbncurs_c_free_form(VALUE rb_form) {
   VALUE forms_hash   = rb_iv_get(mForm, "@forms_hash");
   FORM* form       = get_form(rb_form);
-  VALUE form_adress  = INT2NUM((long)(form));
+  VALUE form_adress  = RBNCURS_PTR_KEY(form);
   rb_funcall(forms_hash, rb_intern("delete"), 1, form_adress);
   rb_iv_set(rb_form, "@destroyed", Qtrue);
   return INT2NUM(free_form(form));
@@ -555,7 +555,7 @@ static VALUE rbncurs_m_link_field(VALUE dummy, VALUE rb_field, VALUE toprow, VAL
 static VALUE rbncurs_c_free_field(VALUE rb_field) {
   VALUE fields_hash   = rb_iv_get(mForm, "@fields_hash");
   FIELD* field       = get_field(rb_field);
-  VALUE field_adress  = INT2NUM((long)(field));
+  VALUE field_adress  = RBNCURS_PTR_KEY(field);
   rb_funcall(fields_hash, rb_intern("delete"), 1, field_adress);
   rb_iv_set(rb_field, "@destroyed", Qtrue);
   return INT2NUM(free_field(field));

@@ -149,7 +149,7 @@ static VALUE wrap_item(ITEM *item)
   if (item == 0) return Qnil;
   {
 	 VALUE items_hash   = rb_iv_get(mMenu, "@items_hash");
-	 VALUE item_address = INT2NUM((long)(item));
+	 VALUE item_address = RBNCURS_PTR_KEY(item);
 	 VALUE rb_item      = rb_hash_aref(items_hash, item_address);
 
 	 if (rb_item == Qnil)
@@ -187,7 +187,7 @@ static VALUE wrap_menu(MENU *menu)
   if (menu == 0) return Qnil;
   {
 	 VALUE menus_hash   = rb_iv_get(mMenu, "@menus_hash");
-	 VALUE menu_address = INT2NUM((long)(menu));
+	 VALUE menu_address = RBNCURS_PTR_KEY(menu);
 	 VALUE rb_menu      = rb_hash_aref(menus_hash, menu_address);
 
 	 if (rb_menu == Qnil)
@@ -242,7 +242,7 @@ static VALUE get_proc(void *owner, int hook)
 {
   if (owner == 0) return Qnil;
   {
-	 VALUE owner_address = INT2NUM((long)(owner));
+	 VALUE owner_address = RBNCURS_PTR_KEY(owner);
 	 VALUE proc_hash     = get_proc_hash(hook);
 	 VALUE proc          = rb_hash_aref(proc_hash, owner_address);
 
@@ -259,7 +259,7 @@ static void reg_proc(void *owner, int hook, VALUE proc)
   if (owner == NULL) return;
   {
 	 VALUE proc_hash      = get_proc_hash(hook);
-	 VALUE owner_address  = INT2NUM((long)(owner));
+	 VALUE owner_address  = RBNCURS_PTR_KEY(owner);
 
 	 if (proc == Qnil)
 		rb_hash_delete(proc_hash, owner_address);
@@ -289,7 +289,7 @@ static VALUE rbncurs_c_free_menu(VALUE rb_menu)
 {
   VALUE menus_hash   = rb_iv_get(mMenu, "@menus_hash");
   MENU *menu         = get_menu(rb_menu);
-  VALUE menu_address = INT2NUM((long)(menu));
+  VALUE menu_address = RBNCURS_PTR_KEY(menu);
 
   rb_funcall(menus_hash, rb_intern("delete"), 1, menu_address);
   rb_iv_set(rb_menu, "@destroyed", Qtrue);
@@ -396,7 +396,7 @@ static VALUE rbncurs_c_free_item(VALUE rb_item)
 {
   VALUE items_hash   = rb_iv_get(mMenu, "@items_hash");
   ITEM *item       = get_item(rb_item);
-  VALUE item_address  = INT2NUM((long)(item));
+  VALUE item_address  = RBNCURS_PTR_KEY(item);
   char *c_name = (char *)item_name(item);
   char *c_desc = (char *)item_description(item);
   int result = free_item(item);

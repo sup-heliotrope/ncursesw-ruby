@@ -42,7 +42,7 @@ static VALUE wrap_panel(PANEL* panel)
     if (panel == 0) return Qnil;
     {
         VALUE panels_hash   = rb_iv_get(mPanel, "@panels_hash");
-        VALUE panel_adress  = INT2NUM((long)(panel));
+        VALUE panel_adress  = RBNCURS_PTR_KEY(panel);
         VALUE rb_panel      = rb_hash_aref(panels_hash, panel_adress);
         if (rb_panel == Qnil) {
             rb_panel = TypedData_Wrap_Struct(cPANEL, &panel_rbtype, panel);
@@ -66,7 +66,7 @@ static PANEL* get_panel(VALUE rb_panel)
 static VALUE rbncurs_c_del_panel(VALUE rb_panel) {
     VALUE panels_hash   = rb_iv_get(mPanel, "@panels_hash");
     PANEL* panel       = get_panel(rb_panel);
-    VALUE panel_adress  = INT2NUM((long)(panel));
+    VALUE panel_adress  = RBNCURS_PTR_KEY(panel);
     rb_funcall(panels_hash, rb_intern("delete"), 1, panel_adress);
     rb_iv_set(rb_panel, "@destroyed", Qtrue);
     return INT2NUM(del_panel(panel));

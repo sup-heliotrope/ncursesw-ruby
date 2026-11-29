@@ -88,6 +88,7 @@ int close(int);
 #  endif
 #endif
 
+#include <stdint.h>
 #include <ruby.h>
 
 extern VALUE mNcurses;  /* module Ncurses */
@@ -100,6 +101,8 @@ extern VALUE eNcurses;  /* Ncurses::Exception thrown by this extension */
                              #name,               \
                              &rbncurs_ ## name,   \
                              nargs)
+
+#define RBNCURS_PTR_KEY(ptr) ULL2NUM((uintptr_t)(ptr))
 
 WINDOW* get_window(VALUE rb_window);
 VALUE   wrap_window(WINDOW* window);
