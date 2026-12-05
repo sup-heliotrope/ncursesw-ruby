@@ -1,3 +1,9 @@
+ncurses-ruby-1.4.16
+ * Ncurses.stdscr, Ncurses.curscr, and Ncurses.newscr are now looked up
+   from the C side on every access instead of caching them in Ruby, to
+   avoid use-after-free issues when the pointers are freed, for example
+   by Ncurses.delscreen.
+
 ncurses-ruby-1.4.15
  * Fixed leaked rb_fdset object in every iteration of getch()/wgetch().
  * Fixed busy-loop in getch()/wgetch() when input reaches EOF.
